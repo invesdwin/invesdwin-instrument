@@ -119,11 +119,14 @@ public final class DynamicInstrumentationCompiler {
     public static class ClassPath extends ArrayList<String> {
         /** get the command-line-style classpath string */
         public String join() {
-            String cp = "";
+            final StringBuilder cp = new StringBuilder();
             for (final String url : this) {
-                cp += (cp.isEmpty() ? "" : File.pathSeparator) + url;
+                if (cp.length() > 0) {
+                    cp.append(File.pathSeparator);
+                }
+                cp.append(url);
             }
-            return cp;
+            return cp.toString();
         }
     }
 
