@@ -116,7 +116,8 @@ public class JdkFilesFinder {
             }
         }
 
-        for (final File directory : directories) {
+        for (int elementIndex = 0; elementIndex < directories.size(); elementIndex++) {
+            final File directory = directories.get(elementIndex);
             final File file = findFileRecursive(directory, fileName);
             if (file != null) {
                 return file;
