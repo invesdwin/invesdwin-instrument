@@ -128,10 +128,27 @@
 							<goal>initialize</goal>
 							<goal>generate-sources</goal>
 							<goal>compile</goal>
+							<goal>checkstyle-attest</goal>
 						</goals>
 						<configuration>
 							<useInvesdwinEclipseSettings>true</useInvesdwinEclipseSettings>
 							<codeComplianceLevel>${version.compiler}</codeComplianceLevel>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>checkstyle-check</id>
+						<phase>process-test-classes</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<configuration>
+							<cacheFile>${project.build.directory}/checkstyle-cache-${maven.build.timestamp}.xml</cacheFile>
 						</configuration>
 					</execution>
 				</executions>
